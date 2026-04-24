@@ -39,3 +39,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ملفات النظام والمكتبات الثقيلة
+node_modules/
+.pnp
+.pnp.js
+
+# ملفات المخرجات (الكيكة الجاهزة التي لا نحتاج حفظها)
+out/
+.next/
+build/
+
+# ملفات البيئة والمفاتيح السرية
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ملفات المحرر ونظام التشغيل
+.vscode/
+.DS_Store
+*.pem

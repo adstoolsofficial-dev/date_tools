@@ -3,8 +3,10 @@ import './globals.css'
 export const metadata = {
   title: 'أدوات التاريخ والعمر | Date Tool',
   description: 'أدوات التاريخ الشاملة وتطبيقات حساب العمر',
+  icons: {
+    icon: '/favicon.png', // هنا تضع مسار أيقونتك الموجودة في مجلد public
+  },
 }
-
 export default function RootLayout({
   children,
 }: {
