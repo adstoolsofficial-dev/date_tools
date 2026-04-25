@@ -263,7 +263,7 @@ export default function Home() {
                         </button>
                         <button onClick={toggleLang} className="control-btn" title="English">{lang === 'ar' ? 'EN' : 'عربي'}</button>
                     </div>
-                    <img src="logo.svg" alt="Date Tool Logo" className="logo" />
+                    <img src="logo.png" alt="Date Tool Logo" className="logo" />
                 </div>
 
                 <div className="ad-placeholder" data-ad-location="top-banner">

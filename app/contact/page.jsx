@@ -53,7 +53,7 @@ export default function ContactUs() {
                         
                         <div style={{ background: 'var(--input-bg)', padding: '20px', borderRadius: '12px', display: 'inline-block', border: '1px solid var(--border-color)' }}>
                             <p style={{ margin: '0 0 10px', fontWeight: 'bold' }}>Direct Email:</p>
-                            <a href="mailto:info@ads-tools-official.com" style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>
+                            <a href="mailto:date.tool.official@gmail.com" style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>
                                 info@ads-tools-official.com
                             </a>
                         </div>
