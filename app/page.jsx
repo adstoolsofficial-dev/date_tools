@@ -263,7 +263,7 @@ export default function Home() {
                         </button>
                         <button onClick={toggleLang} className="control-btn" title="English">{lang === 'ar' ? 'EN' : 'عربي'}</button>
                     </div>
-                    <img src="logo.png" alt="Date Tool Logo" className="logo" />
+                    <img src="logo.svg" alt="Date Tool Logo" className="logo" />
                 </div>
 
                 <div className="ad-placeholder" data-ad-location="top-banner">
@@ -399,9 +399,25 @@ export default function Home() {
                     <div className="ad-placeholder" data-ad-location="bottom-banner-2">{i18n[lang].adBanner2}</div>
                 </div>
 
+                {/* هذا هو النص التعريفي (SEO) لرضا جوجل أدسنس */}
+                <div className="card" style={{ marginTop: '30px', textAlign: 'center', lineHeight: '1.8' }}>
+                    <h2 style={{ fontSize: '22px' }}>{lang === 'ar' ? 'حول أداة التاريخ الشاملة' : 'About Date Tools'}</h2>
+                    <p style={{ color: 'var(--text-sub)', fontSize: '15px' }}>
+                        {lang === 'ar' 
+                        ? 'تُعد أداة التاريخ الشاملة خيارك الأول والأدق لحساب العمر بالتفصيل (بالأيام، الأشهر، والسنوات) سواء بالتاريخ الميلادي أو الهجري. كما نوفر خدمة التحويل الدقيق بين التقويمين الهجري والميلادي بناءً على تقويم أم القرى المعتمد. إضافة إلى ذلك، تساعدك الأداة في حساب المدة الزمنية والفرق بين أي تاريخين بكل سهولة وسرعة، مما يجعلها الأداة المثالية للاستخدام اليومي والإداري.'
+                        : 'The Comprehensive Date Tool is your most accurate choice for calculating age in detail (days, months, and years) in both Gregorian and Hijri calendars. We provide accurate conversion between the two calendars. Additionally, the tool helps you calculate the time duration and difference between any two dates easily and quickly.'}
+                    </p>
+                </div>
+
             </div>
 
+            {/* الفوتر الجديد مع الروابط القانونية */}
             <footer>
+                <div style={{ marginBottom: '15px', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
+                    <a href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</a>
+                    <a href="/terms" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Use'}</a>
+                    <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'اتصل بنا' : 'Contact Us'}</a>
+                </div>
                 <div>
                     <span>{i18n[lang].rights}</span> &copy; {currentYear} - <span>{i18n[lang].footerPortal}</span>
                 </div>
