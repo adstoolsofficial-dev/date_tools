@@ -3,6 +3,10 @@ import { useState, useEffect } from 'react';
 import Script from 'next/script';
 import { initAndTrackVisit, trackToolUsage } from './firebase';
 
+// استدعاء مكونات الهيدر والفوتر (تأكد من تعديل المسار إذا كانت في مجلد آخر مثل components/)
+import Header from './Header';
+import Footer from './Footer';
+
 // ================= القواميس والبيانات =================
 const i18n = {
     ar: {
@@ -39,7 +43,6 @@ export default function Home() {
     const [lang, setLang] = useState('ar');
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [alertConfig, setAlertConfig] = useState({ show: false, msg: '', type: '' });
-    const currentYear = new Date().getFullYear();
 
     // حالات التخزين للمدخلات
     const [gAgeInput, setGAgeInput] = useState({ d: '', m: '', y: '' });
@@ -68,7 +71,6 @@ export default function Home() {
         const savedTheme = localStorage.getItem('site_theme');
         setIsDarkMode(savedTheme ? savedTheme === 'dark' : osThemeQuery.matches);
 
-        // تشغيل التتبع - إذا تم رفضه من الفايربيس سيتم تجاهله بهدوء بفضل try...catch
         initAndTrackVisit();
     }, []);
 
@@ -256,15 +258,13 @@ export default function Home() {
             </div>
 
             <div className="container">
-                <div className="header">
-                    <div className="top-controls">
-                        <button onClick={toggleTheme} className="control-btn" title="تبديل المظهر">
-                            <i className={isDarkMode ? "fa-solid fa-sun" : "fa-solid fa-moon"}></i>
-                        </button>
-                        <button onClick={toggleLang} className="control-btn" title="English">{lang === 'ar' ? 'EN' : 'عربي'}</button>
-                    </div>
-                    <img src="logo.png" alt="Date Tool Logo" className="logo" />
-                </div>
+                {/* استدعاء الهيدر وتمرير الخصائص له */}
+                <Header 
+                    lang={lang} 
+                    isDarkMode={isDarkMode} 
+                    toggleLang={toggleLang} 
+                    toggleTheme={toggleTheme} 
+                />
 
                 <div className="ad-placeholder" data-ad-location="top-banner">
                     <ins className="adsbygoogle"
@@ -399,7 +399,6 @@ export default function Home() {
                     <div className="ad-placeholder" data-ad-location="bottom-banner-2">{i18n[lang].adBanner2}</div>
                 </div>
 
-                {/* هذا هو النص التعريفي (SEO) لرضا جوجل أدسنس */}
                 <div className="card" style={{ marginTop: '30px', textAlign: 'center', lineHeight: '1.8' }}>
                     <h2 style={{ fontSize: '22px' }}>{lang === 'ar' ? 'حول أداة التاريخ الشاملة' : 'About Date Tools'}</h2>
                     <p style={{ color: 'var(--text-sub)', fontSize: '15px' }}>
@@ -411,17 +410,8 @@ export default function Home() {
 
             </div>
 
-            {/* الفوتر الجديد مع الروابط القانونية */}
-            <footer>
-                <div style={{ marginBottom: '15px', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-                    <a href="/privacy" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</a>
-                    <a href="/terms" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Use'}</a>
-                    <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{lang === 'ar' ? 'اتصل بنا' : 'Contact Us'}</a>
-                </div>
-                <div>
-                    <span>{i18n[lang].rights}</span> &copy; {currentYear} - <span>{i18n[lang].footerPortal}</span>
-                </div>
-            </footer>
+            {/* استدعاء الفوتر وتمرير الخصائص له */}
+            <Footer lang={lang} i18n={i18n} />
         </>
     );
 }

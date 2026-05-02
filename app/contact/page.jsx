@@ -1,8 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
+import configData from '../../config.json'; // استيراد ملف الإعدادات لقراءة الإيميل
 
 export default function ContactUs() {
     const [lang, setLang] = useState('ar');
+
+    // سحب الإيميل من لوحة التحكم، مع وضع إيميل افتراضي في حال كان الحقل فارغاً
+    const contactEmail = configData.contactEmail || "date.tool.official@gmail.com";
 
     useEffect(() => {
         const savedLang = localStorage.getItem('site_lang') || 'ar';
@@ -15,7 +19,7 @@ export default function ContactUs() {
         if (isDark) document.body.classList.add('dark-mode');
         else document.body.classList.remove('dark-mode');
     }, []);
-
+    
     return (
         <div className="container">
             <div className="header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -38,8 +42,9 @@ export default function ContactUs() {
                         
                         <div style={{ background: 'var(--input-bg)', padding: '20px', borderRadius: '12px', display: 'inline-block', border: '1px solid var(--border-color)' }}>
                             <p style={{ margin: '0 0 10px', fontWeight: 'bold' }}>البريد الإلكتروني المباشر:</p>
-                            <a href="mailto:info@ads-tools-official.com" style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold', direction: 'ltr', display: 'inline-block' }}>
-                                info@ads-tools-official.com
+                            {/* هنا استخدمنا المتغير الديناميكي للإيميل */}
+                            <a href={`mailto:${contactEmail}`} style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold', direction: 'ltr', display: 'inline-block' }}>
+                                {contactEmail}
                             </a>
                         </div>
                         <p style={{ marginTop: '20px', fontSize: '14px', color: 'var(--text-sub)' }}>سنقوم بالرد عليكم في أقرب وقت ممكن (عادة خلال 24-48 ساعة).</p>
@@ -53,8 +58,9 @@ export default function ContactUs() {
                         
                         <div style={{ background: 'var(--input-bg)', padding: '20px', borderRadius: '12px', display: 'inline-block', border: '1px solid var(--border-color)' }}>
                             <p style={{ margin: '0 0 10px', fontWeight: 'bold' }}>Direct Email:</p>
-                            <a href="mailto:date.tool.official@gmail.com" style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>
-                                info@ads-tools-official.com
+                            {/* هنا أيضاً استخدمنا المتغير الديناميكي للإيميل */}
+                            <a href={`mailto:${contactEmail}`} style={{ fontSize: '20px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>
+                                {contactEmail}
                             </a>
                         </div>
                         <p style={{ marginTop: '20px', fontSize: '14px', color: 'var(--text-sub)' }}>We will respond to you as soon as possible (usually within 24-48 hours).</p>

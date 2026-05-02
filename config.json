@@ -1,8 +1,16 @@
 {
-    "pages": {},
+    "customPages": {},
+    "pages": {
+        "app/test/page.jsx": {
+            "location": "footer",
+            "title": "تجربة"
+        }
+    },
+    "mainSEO": {},
     "toolDisplayName": "",
     "toolDomain": "date-tool.com",
     "googleAnalytics": "",
     "hasLogo": false,
-    "hasFavicon": false
+    "hasFavicon": false,
+    "contactEmail": ""
 }
